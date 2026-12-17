@@ -5,7 +5,7 @@ export default function ThemeToggle() {
   const [theme, toggleTheme] = useTheme();
   const dark = theme === 'dark';
   return (
-    <button type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to Ocean Drive (light)' : 'Switch to Night Drive (dark)'}
+    <button type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       className="grid size-14 place-items-center rounded-full text-ink hover:bg-ink/10">
       {dark ? <SunIcon className="size-7" /> : <MoonIcon className="size-7" />}
     </button>

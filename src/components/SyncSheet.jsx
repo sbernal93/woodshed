@@ -2,8 +2,8 @@ import { useState } from 'react';
 import Sheet from './Sheet.jsx';
 import { progress, syncEnabled, useProgress } from '../progress/useProgress.js';
 
-const label = 'font-display text-base font-semibold uppercase italic text-ink-soft';
-const action = 'min-h-12 bg-brand px-5 font-display text-lg font-extrabold uppercase italic text-on-brand shadow-flat active:translate-x-px active:translate-y-px active:shadow-none disabled:opacity-60';
+const label = 'font-display text-base font-medium text-ink-soft';
+const action = 'min-h-12 bg-brand px-5 font-display text-lg font-medium text-on-brand disabled:opacity-60';
 
 // No accounts: the sync code is the identity. Same code on two devices means the same history.
 export default function SyncSheet({ open, onClose }) {

@@ -14,7 +14,7 @@ import { scaleHref } from '../routes.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
 const NECK_FRETS = 15;
-const heading = 'font-display text-xl font-extrabold uppercase italic';
+const heading = 'font-display text-xl font-medium';
 const key = (m) => `${m.string}-${m.fret}`;
 // "the 3rd", but "the b3": flats and sharps read better as written.
 const ordinal = (degree) => (/^\d$/.test(degree) ? ({ 2: '2nd', 3: '3rd' })[degree] ?? `${degree}th` : degree);
@@ -61,7 +61,7 @@ export default function ScaleDetail({ scale, root }) {
       <div className="mt-8 flex items-center gap-3">
         <ArrowButton direction="prev" href="#library" label="Back to scale library" />
         <div>
-          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-3xl font-extrabold uppercase italic leading-none">
+          <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-3xl font-light leading-none">
             <KeyPicker value={root} onChange={changeKey} /> {info.title}
           </h2>
           <p className="mt-1 text-[15px] text-ink-soft">{info.blurb}</p>
@@ -73,8 +73,8 @@ export default function ScaleDetail({ scale, root }) {
         <ol className="mt-3 flex border-y-2 border-line">
           {notes.map((n, i) => (
             <li key={n} className="flex min-w-0 flex-1 flex-col items-center py-3 lg:max-w-24">
-              <span className={`font-display text-3xl font-extrabold italic leading-none ${i === 0 ? 'text-brand' : ''}`}>{n}</span>
-              <span className="mt-1 font-display text-lg font-semibold italic text-ink-soft">{i === 0 ? '1 · root' : degrees[i]}</span>
+              <span className={`font-display text-3xl font-light leading-none ${i === 0 ? 'text-brand' : ''}`}>{n}</span>
+              <span className="mt-1 font-display text-lg font-medium text-ink-soft">{i === 0 ? '1 · root' : degrees[i]}</span>
             </li>
           ))}
         </ol>

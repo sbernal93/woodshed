@@ -34,17 +34,17 @@ function GridBoard({ shape, notes }) {
   const sounding = new Set(notes.map((n) => `${n.string}-${n.fret}`));
   const wires = Array.from({ length: L.cells + 1 }, (_, i) => L.firstWire + i);
   return (
-    <svg viewBox={`0 0 ${L.width} ${L.height}`} width={L.width} height={L.height} aria-hidden="true" className="mx-auto block h-auto max-w-full font-display italic">
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} width={L.width} height={L.height} aria-hidden="true" className="mx-auto block h-auto max-w-full font-display">
       {wires.map((w) => (
         <line key={w} x1={L.stringPos(6)} x2={L.stringPos(1)} y1={L.wirePos(w)} y2={L.wirePos(w)} className="stroke-line" strokeWidth={w === 0 ? 6 : 1.5} />
       ))}
       {wires.slice(1).map((f) => (
-        <text key={f} x={14} y={L.fretAlong(f)} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-semibold">{f}</text>
+        <text key={f} x={14} y={L.fretAlong(f)} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-medium">{f}</text>
       ))}
       {[6, 5, 4, 3, 2, 1].map((s) => (
         <g key={s}>
           <line x1={L.stringPos(s)} x2={L.stringPos(s)} y1={L.boardStart} y2={L.boardEnd} className="stroke-line" strokeWidth="1.2" />
-          <text x={L.stringPos(s)} y={14} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-semibold">{TAB[s]}</text>
+          <text x={L.stringPos(s)} y={14} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-medium">{TAB[s]}</text>
         </g>
       ))}
       {shape.filter((n) => !sounding.has(`${n.string}-${n.fret}`)).map((n) => {
@@ -56,7 +56,7 @@ function GridBoard({ shape, notes }) {
         return (
           <g key={`${n.string}-${n.fret}-${n.hand}`}>
             <circle cx={p.x} cy={p.y} r="17" className={n.thumb ? 'fill-ink' : 'fill-brand'} />
-            <text x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className={`text-[17px] font-extrabold ${n.thumb ? 'fill-bg' : 'fill-on-brand'}`}>{n.hand === 'd' ? '↓' : n.hand}</text>
+            <text x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className={`text-[17px] font-medium ${n.thumb ? 'fill-bg' : 'fill-on-brand'}`}>{n.hand === 'd' ? '↓' : n.hand}</text>
           </g>
         );
       })}
@@ -114,7 +114,7 @@ export default function GridGuide({ grid, metronome, frozen, prefs, onPrefs }) {
       </button>
 
       <figcaption className="mt-2 text-center">
-        <span className="block font-display text-5xl font-extrabold italic leading-none">
+        <span className="block font-display text-5xl font-light leading-none">
           {isBeat(slot) ? counts[slot] : <><span className="text-ink-soft">{counts[slot - (slot % grid.slotsPerBeat)]}</span> {counts[slot]}</>}
         </span>
         <span className="mt-1 block text-[15px] text-ink-soft">
@@ -125,7 +125,7 @@ export default function GridGuide({ grid, metronome, frozen, prefs, onPrefs }) {
       <div aria-hidden="true" className="mt-4 bg-fill py-2 pl-7 pr-2 font-mono">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${length}, 1fr)` }}>
           {counts.map((c, i) => (
-            <span key={i} className={`h-6 text-center font-display text-base font-extrabold italic ${i === slot ? 'text-brand' : isBeat(i) ? 'text-ink' : 'text-ink-soft'}`}>{c}</span>
+            <span key={i} className={`h-6 text-center font-display text-base font-medium ${i === slot ? 'text-brand' : isBeat(i) ? 'text-ink' : 'text-ink-soft'}`}>{c}</span>
           ))}
         </div>
         <div className="relative" style={{ height: ROW * 5 + 10 }}>
@@ -137,7 +137,7 @@ export default function GridGuide({ grid, metronome, frozen, prefs, onPrefs }) {
           ))}
           {grid.slots.flatMap((ns, i) => ns.map((n) => (
             <span key={`${i}-${n.string}`}
-              className={`absolute -ml-3 -mt-[9px] h-[18px] w-6 text-center text-[13px] font-bold leading-[18px] ${n.thumb ? 'bg-ink text-bg' : 'bg-brand text-on-brand'} ${i === slot ? 'outline-3 outline-offset-1 outline-brand' : ''}`}
+              className={`absolute -ml-3 -mt-[9px] h-[18px] w-6 text-center text-[13px] font-medium leading-[18px] ${n.thumb ? 'bg-ink text-bg' : 'bg-brand text-on-brand'} ${i === slot ? 'outline-3 outline-offset-1 outline-brand' : ''}`}
               style={{ left: `${((i + 0.5) / length) * 100}%`, top: 5 + (n.string - 1) * ROW }}>
               {n.fret}
             </span>

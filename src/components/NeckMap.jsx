@@ -39,9 +39,9 @@ export default function NeckMap({ marks, regions, onPick, title }) {
                   ? { top: left(r), height: right(r) - left(r), left: (i % 2) * ROW + 4, width: ROW }
                   : { left: left(r), width: right(r) - left(r), top: (i % 2) * ROW + 4, height: ROW }}>
                 <span aria-hidden="true" className={`absolute ${upright ? 'inset-y-0 left-1/2 w-[3px] -translate-x-1/2' : 'inset-x-0 top-1/2 h-[3px] -translate-y-1/2'} ${i % 2 ? 'bg-ink' : 'bg-brand'}`} />
-                <span aria-hidden="true" className={`relative min-w-9 -skew-x-12 whitespace-nowrap px-2 font-display text-lg font-extrabold uppercase italic leading-7 ${
-                  r.selected ? 'bg-brand text-on-brand shadow-flat' : 'bg-bg text-ink outline-2 outline-line group-hover:bg-fill-hover'}`}>
-                  <span className="inline-block skew-x-12">{r.label}</span>
+                <span aria-hidden="true" className={`relative min-w-9 rounded-full whitespace-nowrap px-2 font-display text-lg font-medium leading-7 ${
+                  r.selected ? 'bg-brand text-on-brand' : 'bg-bg text-ink outline-2 outline-line group-hover:bg-fill-hover'}`}>
+                  <span className="inline-block">{r.label}</span>
                 </span>
               </button>
             ))}

@@ -6,7 +6,7 @@ export default function RateStep({ title, bpm, rating, onRate, compact = false }
   return (
     <div>
       {!compact && (
-        <p className="font-display text-lg font-extrabold uppercase italic">
+        <p className="font-display text-lg font-medium">
           How was {title}{bpm ? ` at ${bpm}` : ''}?
         </p>
       )}

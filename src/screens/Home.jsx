@@ -15,7 +15,7 @@ import { useProgress } from '../progress/useProgress.js';
 import { streak, nextSession } from '../progress/history.js';
 
 const all = tracks.list();
-const heading = 'font-display text-2xl font-extrabold uppercase italic';
+const heading = 'font-display text-2xl font-normal';
 
 export default function Home() {
   const [trackId, setTrackId] = useState(all[0]?.id);
@@ -44,7 +44,7 @@ export default function Home() {
       <a href="#library" aria-label="Scale library"
         className="flex h-14 min-w-14 items-center justify-center gap-2 rounded-full px-3 hover:bg-fill">
         <BookIcon className="size-7" />
-        <span className="hidden font-display text-lg font-extrabold uppercase italic lg:inline">Library</span>
+        <span className="hidden font-display text-lg font-medium lg:inline">Library</span>
       </a>
       <button type="button" onClick={() => setSheetOpen(true)} aria-label="Open metronome"
         className="relative grid size-14 place-items-center rounded-full hover:bg-ink/10 lg:hidden">
@@ -64,7 +64,7 @@ export default function Home() {
           <div className="flex items-baseline justify-between">
             <h2 id="tracks-h" className={heading}>Pick a track</h2>
             <button type="button" onClick={surprise}
-              className="min-h-12 px-2 font-display text-lg font-semibold uppercase italic underline decoration-2 underline-offset-4 hover:text-brand">
+              className="min-h-12 px-2 font-display text-lg font-medium underline decoration-1 underline-offset-4 hover:text-brand">
               Surprise me
             </button>
           </div>
@@ -74,11 +74,11 @@ export default function Home() {
               return (
                 <li key={t.id}>
                   <button type="button" aria-pressed={selected} onClick={() => setTrackId(t.id)}
-                    className={`flex h-full w-full flex-col gap-1 px-5 py-4 text-left transition-colors lg:min-h-36 ${
-                      selected ? 'bg-brand text-on-brand shadow-flat' : 'bg-fill hover:bg-fill-hover'}`}>
-                    <span className="font-display text-2xl font-extrabold uppercase italic leading-tight">{t.title}</span>
-                    <span className="text-[15px] capitalize">{t.category} · {t.sessions.length} {t.sessions.length === 1 ? 'session' : 'sessions'}</span>
-                    <span className="mt-auto hidden pt-3 text-[15px] leading-snug lg:block">{t.summary}</span>
+                    className={`flex h-full w-full flex-col gap-1 border px-5 py-4 text-left transition-colors lg:min-h-36 ${
+                      selected ? 'border-ink ring-1 ring-ink' : 'border-rule hover:border-mid'}`}>
+                    <span className="font-display text-2xl font-normal leading-tight">{t.title}</span>
+                    <span className="text-[15px] capitalize text-ink-soft">{t.category} · {t.sessions.length} {t.sessions.length === 1 ? 'session' : 'sessions'}</span>
+                    <span className="mt-auto hidden pt-3 text-[15px] leading-snug text-ink-soft lg:block">{t.summary}</span>
                   </button>
                 </li>
               );
@@ -96,13 +96,13 @@ export default function Home() {
                   return (
                     <li key={s.id}>
                       <button type="button" aria-pressed={selected} onClick={() => setChosen((c) => ({ ...c, [trackId]: s.id }))}
-                        className={`flex w-full items-baseline gap-3 px-4 py-3 text-left transition-colors ${selected ? 'bg-chip text-chip-ink shadow-flat' : 'bg-fill hover:bg-fill-hover'}`}>
-                        <span className="font-display text-xl font-extrabold italic tabular-nums">{i + 1}</span>
+                        className={`flex w-full items-baseline gap-3 border px-4 py-3 text-left transition-colors ${selected ? 'border-ink ring-1 ring-ink' : 'border-rule hover:border-mid'}`}>
+                        <span className="font-display text-xl font-medium tabular-nums">{i + 1}</span>
                         <span className="min-w-0 flex-1">
-                          <span className="block font-display text-xl font-extrabold uppercase italic leading-tight">{s.title}</span>
+                          <span className="block font-display text-xl font-medium leading-tight">{s.title}</span>
                           <span className="block text-[15px] leading-snug">{s.focus}</span>
                         </span>
-                        {s.id === upNext && <span className="shrink-0 font-display text-sm font-extrabold uppercase italic">Up next</span>}
+                        {s.id === upNext && <span className="shrink-0 font-display text-sm font-medium">Up next</span>}
                       </button>
                     </li>
                   );
@@ -120,15 +120,15 @@ export default function Home() {
           </section>
 
           <button type="button" onClick={start} disabled={!trackId}
-            className="mt-8 flex min-h-16 w-full items-center justify-center gap-3 bg-brand font-display text-2xl font-extrabold uppercase italic text-on-brand shadow-flat active:translate-x-px active:translate-y-px active:shadow-none disabled:opacity-60">
+            className="mt-8 flex min-h-16 w-full items-center justify-center gap-3 bg-brand font-display text-2xl font-normal text-on-brand disabled:opacity-60">
             <PlayIcon className="size-6" /> Start {minutes}-min session
           </button>
           <div className="mt-3 flex items-baseline justify-between gap-3 px-1">
-            <p className="font-display text-lg font-semibold italic">
+            <p className="font-display text-lg font-medium">
               {days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} in a row` : entries.length ? 'Start a new streak today' : 'Your first session starts the log'}
             </p>
             <button type="button" onClick={() => setSyncOpen(true)}
-              className="min-h-12 px-1 font-display text-lg font-semibold uppercase italic underline decoration-2 underline-offset-4 hover:text-brand">
+              className="min-h-12 px-1 font-display text-lg font-medium underline decoration-1 underline-offset-4 hover:text-brand">
               Sync devices
             </button>
           </div>

@@ -14,7 +14,7 @@ export default function SessionDone({ track, session, steps, logged = {} }) {
   return (
     <main className="mx-auto w-full max-w-3xl px-5 pb-16 pt-6 lg:pt-10">
       <Header right={<ThemeToggle />} />
-      <h1 className="mt-12 font-display text-5xl font-extrabold uppercase italic leading-none">Session done</h1>
+      <h1 className="mt-12 font-display text-5xl font-light leading-none">Session done</h1>
       <p className="mt-3 text-lg">
         {anyLogged ? `${minutes} minutes of` : 'Nothing played long enough to log from'} {track.title}: {session.title}.{days > 1 && ` ${days} days in a row.`}
       </p>
@@ -28,7 +28,7 @@ export default function SessionDone({ track, session, steps, logged = {} }) {
                 {entry
                   ? <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-on-brand"><CheckIcon className="size-5" /></span>
                   : <span className="size-8 shrink-0 rounded-full border-2 border-line" />}
-                <span className="font-semibold">{s.title}</span>
+                <span className="font-medium">{s.title}</span>
                 <span className="text-ink-soft">{entry ? (entry.bpm ? `${entry.bpm} BPM` : '') : 'skipped'}</span>
               </p>
               {entry && <RateStep compact title={s.title} rating={entry.rating} onRate={(r) => progress.rate(entry.id, r)} />}
@@ -36,7 +36,7 @@ export default function SessionDone({ track, session, steps, logged = {} }) {
           );
         })}
       </ol>
-      <a href="#" className="mt-10 flex min-h-16 items-center justify-center bg-brand font-display text-2xl font-extrabold uppercase italic text-on-brand shadow-flat active:translate-x-px active:translate-y-px active:shadow-none">
+      <a href="#" className="mt-10 flex min-h-16 items-center justify-center bg-brand font-display text-2xl font-normal text-on-brand">
         Back home
       </a>
     </main>

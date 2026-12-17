@@ -67,11 +67,11 @@ export default function KeyPicker({ value, onChange }) {
   return (
     <>
       <button ref={trigger} type="button" onClick={show} aria-label={`Key: ${value}. Change key`}
-        className="inline-block min-h-11 min-w-14 -skew-x-12 bg-brand px-3 font-display text-3xl font-extrabold uppercase italic leading-none text-on-brand shadow-flat active:translate-x-px active:translate-y-px active:shadow-none">
-        <span className="inline-block skew-x-12">{value}</span>
+        className="inline-block min-h-11 min-w-14 rounded-full bg-brand px-3 font-display text-3xl font-light leading-none text-on-brand">
+        <span className="inline-block">{value}</span>
       </button>
       {open && createPortal(
-        <dialog ref={dialog} aria-label="Choose a key" className={`wd-pop fixed m-0 bg-bg p-0 text-ink shadow-[6px_6px_0_var(--wd-shadow)] backdrop:bg-black/50 ${closing ? 'wd-closing' : ''}`}
+        <dialog ref={dialog} aria-label="Choose a key" className={`wd-pop fixed m-0 bg-bg p-0 text-ink rounded-2xl shadow-2xl backdrop:bg-black/50 ${closing ? 'wd-closing' : ''}`}
           style={{ left: place.left, top: place.top, width: PANEL, transformOrigin: place.origin }}
           onCancel={(e) => { e.preventDefault(); close(); }}
           onClick={(e) => e.target === dialog.current && close()}>
@@ -81,7 +81,7 @@ export default function KeyPicker({ value, onChange }) {
             <div aria-hidden="true" className="wd-needle absolute left-1/2 top-1/2 h-[92px] w-[3px] origin-bottom -translate-x-1/2 -translate-y-full rounded-full bg-brand"
               style={{ rotate: `${needle.current}deg` }} />
             <div aria-live="polite" className="absolute left-1/2 top-1/2 grid size-[118px] -translate-x-1/2 -translate-y-1/2 place-content-center rounded-full border-2 border-dashed border-line bg-bg text-center">
-              <span className="font-display text-4xl font-extrabold italic leading-none">{aim}</span>
+              <span className="font-display text-4xl font-light leading-none">{aim}</span>
               <span className="mt-1 text-[13px] leading-tight text-ink-soft">{signature(aim)}</span>
               <span className="text-[13px] leading-tight text-ink-soft">relative {spell(aim, '6')}m</span>
             </div>
@@ -94,12 +94,12 @@ export default function KeyPicker({ value, onChange }) {
                 <button key={k} type="button" aria-pressed={selected} onClick={() => pick(k)}
                   onMouseEnter={() => !picking && setAim(k)} onFocus={() => !picking && setAim(k)}
                   aria-label={`${k}${badge[k] ? `, the ${badge[k]} of ${value}` : ''}`}
-                  className={`wd-dial-in absolute -ml-[26px] -mt-[26px] size-[52px] rounded-full font-display text-xl font-extrabold italic transition-[background-color,scale] duration-150 ${
+                  className={`wd-dial-in absolute -ml-[26px] -mt-[26px] size-[52px] rounded-full font-display text-xl font-medium transition-[background-color,scale] duration-150 ${
                     selected ? 'bg-brand text-on-brand' : aimed ? 'scale-110 bg-ink text-bg' : 'bg-fill hover:bg-fill-hover'}`}
                   style={{ left: SIZE / 2 + x, top: SIZE / 2 + y, '--dx': `${-x}px`, '--dy': `${-y}px`, animationDelay: `${i * 22}ms` }}>
                   {k}
                   {badge[k] && (
-                    <span aria-hidden="true" className="absolute -right-1 -top-1 rounded-full bg-chip px-1.5 font-display text-[11px] font-extrabold not-italic leading-4 text-chip-ink">
+                    <span aria-hidden="true" className="absolute -right-1 -top-1 rounded-full bg-chip px-1.5 font-display text-[11px] font-medium leading-4 text-chip-ink">
                       {badge[k]}
                     </span>
                   )}

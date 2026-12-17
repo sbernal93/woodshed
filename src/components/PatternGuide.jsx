@@ -30,19 +30,19 @@ function GuideBoard({ pattern, shape, index, groupSize, labelOf }) {
 
   return (
     <svg viewBox={`0 0 ${L.width + 34} ${L.height}`} width={L.width + 34} height={L.height} aria-hidden="true"
-      className="mx-auto block h-auto max-w-full font-display italic">
+      className="mx-auto block h-auto max-w-full font-display">
       {wires.map((w) => (
         <line key={w} x1={L.stringPos(6)} x2={L.stringPos(1)} y1={L.wirePos(w)} y2={L.wirePos(w)} className="stroke-line" strokeWidth={w === 0 ? 6 : 1.5} />
       ))}
       {wires.slice(1).map((f) => (
-        <text key={f} x={14} y={L.fretAlong(f)} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-semibold">{f}</text>
+        <text key={f} x={14} y={L.fretAlong(f)} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-medium">{f}</text>
       ))}
       {[6, 5, 4, 3, 2, 1].map((s) => {
         const on = s === now.string;
         return (
           <g key={s}>
             <line x1={L.stringPos(s)} x2={L.stringPos(s)} y1={top} y2={bottom} className={on ? 'stroke-ink' : 'stroke-line'} strokeWidth={on ? 2.5 : 1.2} />
-            <text x={L.stringPos(s)} y={14} dy="0.35em" textAnchor="middle" className={`text-sm font-semibold ${on ? 'fill-ink' : 'fill-ink-soft'}`}>{TAB_NAME[s]}</text>
+            <text x={L.stringPos(s)} y={14} dy="0.35em" textAnchor="middle" className={`text-sm font-medium ${on ? 'fill-ink' : 'fill-ink-soft'}`}>{TAB_NAME[s]}</text>
           </g>
         );
       })}
@@ -51,7 +51,7 @@ function GuideBoard({ pattern, shape, index, groupSize, labelOf }) {
         return shape ? (
           <g key={keyOf(n)}>
             <circle cx={p.x} cy={p.y} r="15" strokeWidth="2" className={n.root ? 'fill-fill stroke-line' : 'fill-bg stroke-line'} />
-            <text x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-[15px] font-extrabold">{labelOf(n)}</text>
+            <text x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-[15px] font-medium">{labelOf(n)}</text>
           </g>
         ) : <circle key={keyOf(n)} cx={p.x} cy={p.y} r="5" className="fill-line opacity-40" />;
       })}
@@ -68,10 +68,10 @@ function GuideBoard({ pattern, shape, index, groupSize, labelOf }) {
           <g key={`${keyOf(n)}-${k}`} className={done ? 'opacity-45' : undefined}>
             {isNow && <circle key={`r${index}`} cx={p.x} cy={p.y} r="16" className="wd-pulse fill-none stroke-brand" strokeWidth="3" />}
             <circle cx={p.x} cy={p.y} r="16" strokeWidth="2" className={isNow ? 'fill-brand stroke-brand' : 'fill-bg stroke-ink'} />
-            <text x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className={`text-[17px] font-extrabold ${isNow ? 'fill-on-brand' : 'fill-ink'}`}>{labelOf(n)}</text>
+            <text x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className={`text-[17px] font-medium ${isNow ? 'fill-on-brand' : 'fill-ink'}`}>{labelOf(n)}</text>
             <g aria-hidden="true">
               <circle cx={p.x + 14} cy={p.y - 14} r="9" className="fill-ink" />
-              <text x={p.x + 14} y={p.y - 14} dy="0.35em" textAnchor="middle" className="fill-bg text-[11px] font-extrabold">{k + 1}</text>
+              <text x={p.x + 14} y={p.y - 14} dy="0.35em" textAnchor="middle" className="fill-bg text-[11px] font-medium">{k + 1}</text>
             </g>
           </g>
         );
@@ -83,7 +83,7 @@ function GuideBoard({ pattern, shape, index, groupSize, labelOf }) {
 function TabStrip({ pattern, index, groupSize, notesPerBeat, stepMs }) {
   return (
     <div aria-hidden="true" className="relative mt-4 h-[160px] overflow-hidden bg-fill font-mono">
-      <p className="absolute left-8 top-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold text-ink-soft">
+      <p className="absolute left-8 top-1.5 flex items-center gap-1.5 font-sans text-xs font-medium text-ink-soft">
         <span className="size-2.5 rounded-full bg-brand" /> = metronome click
       </p>
       {[1, 2, 3, 4, 5, 6].map((s) => (
@@ -102,7 +102,7 @@ function TabStrip({ pattern, index, groupSize, notesPerBeat, stepMs }) {
               </>
             )}
             {i % groupSize === 0 && i % notesPerBeat !== 0 && <span className="absolute -top-2 h-[118px] w-px bg-line/50" style={{ left: i * TAB_STEP - TAB_STEP / 2 }} />}
-            <span className={`absolute -mt-[9px] h-[18px] min-w-6 -translate-x-1/2 px-0.5 text-center text-[13px] font-bold leading-[18px] ${
+            <span className={`absolute -mt-[9px] h-[18px] min-w-6 -translate-x-1/2 px-0.5 text-center text-[13px] font-medium leading-[18px] ${
               i === index ? 'bg-brand text-on-brand' : i < index ? 'bg-bg text-ink-soft/60' : 'bg-bg text-ink'}`}
               style={{ left: i * TAB_STEP, top: (n.string - 1) * TAB_ROW }}>
               {n.fret}{n.tech && <span className="text-[11px]">{n.tech}</span>}
@@ -152,10 +152,10 @@ export default function PatternGuide({ pattern, shape, groupSize, notesPerBeat, 
         <GuideBoard pattern={pattern} shape={shape} index={index} groupSize={groupSize} labelOf={labelOf} />
       </button>
       <figcaption className="mt-3 text-center">
-        <span className="block font-display text-[15px] font-semibold uppercase italic text-ink-soft">
+        <span className="block font-display text-[15px] font-medium text-ink-soft">
           {STRING_NAME[now.string]} string · note {(index % notesPerBeat) + 1} of {notesPerBeat} in this click
         </span>
-        <span className="block font-display text-3xl font-extrabold italic leading-tight">{describe(now)}</span>
+        <span className="block font-display text-3xl font-light leading-tight">{describe(now)}</span>
       </figcaption>
       <TabStrip pattern={pattern} index={index} groupSize={groupSize} notesPerBeat={notesPerBeat} stepMs={wraps ? 0 : stepMs} />
     </figure>

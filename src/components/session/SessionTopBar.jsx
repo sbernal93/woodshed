@@ -13,14 +13,14 @@ export default function SessionTopBar({ steps, state }) {
       </a>
       <ol aria-label={`Step ${state.index + 1} of ${steps.length}`} className="flex flex-1 gap-1">
         {steps.map((s, i) => (
-          <li key={i} style={{ flexGrow: s.seconds / total }} className="relative h-1.5 basis-0 overflow-hidden bg-fill">
+          <li key={i} style={{ flexGrow: s.seconds / total }} className="relative h-0.5 basis-0 overflow-hidden bg-fill">
             <span className={`absolute inset-y-0 left-0 ${i < state.index ? 'w-full bg-ink' : 'bg-brand transition-[width] duration-500 ease-out'}`}
               style={i === state.index ? { width: `${done * 100}%` } : i > state.index ? { width: 0 } : undefined} />
           </li>
         ))}
       </ol>
       <p key={state.startedCount} role="timer" aria-live="off"
-        className={`${state.preparing ? "" : "wd-clock"} min-w-20 text-right font-display text-3xl font-extrabold italic leading-none tabular-nums ${state.paused ? 'opacity-40' : ''} ${state.preparing ? 'text-ink-soft' : ''}`}>
+        className={`${state.preparing ? "" : "wd-clock"} min-w-20 text-right font-display text-3xl font-light leading-none tabular-nums ${state.paused ? 'opacity-40' : ''} ${state.preparing ? 'text-ink-soft' : ''}`}>
         {formatClock(state.preparing ? state.prepMs : state.remainingMs)}
       </p>
     </div>

@@ -30,7 +30,7 @@ export default function ShapeBuilder({ root, quality, shape, onShape }) {
 
   return (
     <figure className="flex flex-col gap-4">
-      <figcaption className="font-display text-xl font-extrabold uppercase italic">Build the {shape} shape</figcaption>
+      <figcaption className="font-display text-xl font-medium">Build the {shape} shape</figcaption>
       <div role="group" aria-label="Shape" className="grid grid-cols-5 gap-2 px-2">
         {Object.keys(CAGED_SHAPES).map((s) => (
           <Chip key={s} selected={s === shape} onClick={() => onShape(s)} size="sm" className="px-0">{s}</Chip>
@@ -38,7 +38,7 @@ export default function ShapeBuilder({ root, quality, shape, onShape }) {
       </div>
       <div className="flex items-center justify-between gap-2">
         <ArrowButton direction="prev" label="Previous layer" disabled={step === 0} onClick={() => setStep(step - 1)} />
-        <p aria-live="polite" className="text-center font-display font-extrabold uppercase italic">
+        <p aria-live="polite" className="text-center font-display font-medium">
           <span className="block text-sm text-ink-soft">{step + 1} of {layers.length}</span>
           <span className="block text-2xl leading-tight">{layers[step].label}</span>
         </p>

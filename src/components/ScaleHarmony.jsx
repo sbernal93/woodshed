@@ -2,8 +2,8 @@ import Fretboard from './Fretboard.jsx';
 import { diatonicChords, playsOver, shapeFits, tonicQuality } from '../music/harmony.js';
 import { resolveFretboard } from '../music/resolve.js';
 
-const heading = 'font-display text-xl font-extrabold uppercase italic';
-const chordName = 'font-display text-2xl font-extrabold italic leading-none';
+const heading = 'font-display text-xl font-medium';
+const chordName = 'font-display text-2xl font-normal leading-none';
 // Listed in the order they climb the neck for the chosen key.
 const SHAPES = ['C', 'A', 'G', 'E', 'D'];
 
@@ -23,7 +23,7 @@ export default function ScaleHarmony({ root, scale, onShowBox }) {
           <ol className="mt-4 grid grid-cols-4 gap-x-3 gap-y-6 lg:grid-cols-7">
             {diatonic.map((c, i) => (
               <li key={c.numeral} className="border-t-2 border-line pt-2">
-                <span className="block font-display text-lg font-semibold italic text-ink-soft">{c.numeral}</span>
+                <span className="block font-display text-lg font-medium text-ink-soft">{c.numeral}</span>
                 <span className={`${chordName} block ${i === 0 ? 'text-brand' : ''}`}>{c.triad}</span>
                 <span className="mt-1 block text-[15px]">{c.seventh}</span>
               </li>
@@ -63,11 +63,11 @@ export default function ScaleHarmony({ root, scale, onShowBox }) {
               .sort((a, b) => a.fromFret - b.fromFret)
               .map(({ shape, marks, fromFret, toFret }) => (
                 <li key={shape} className="flex flex-col items-center gap-3">
-                  <span className="font-display text-lg font-extrabold uppercase italic">{shape} shape</span>
+                  <span className="font-display text-lg font-medium">{shape} shape</span>
                   <Fretboard marks={marks} fromFret={fromFret} toFret={toFret} labelMode="degree" title={`${tonic} chord, ${shape} shape`} />
                   {fits[shape] && (
                     <button type="button" onClick={() => onShowBox(fits[shape])}
-                      className="mt-auto min-h-12 px-3 font-display text-lg font-semibold uppercase italic underline decoration-2 underline-offset-4 hover:text-brand">
+                      className="mt-auto min-h-12 px-3 font-display text-lg font-medium underline decoration-1 underline-offset-4 hover:text-brand">
                       Sits in box {fits[shape]}
                     </button>
                   )}
