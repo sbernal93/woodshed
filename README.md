@@ -12,12 +12,12 @@ Each step has a get-ready phase, a countdown, a target tempo, a built-in metrono
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screens/session-light.png" alt="A Minor Pentatonic focus step in the light Ocean Drive theme: the Groups of 3 up prompt, the box 1 fretboard showing play order, and a scrolling tab with metronome clicks."></td>
-    <td width="50%"><img src="assets/screens/session-dark.png" alt="A fingerstyle focus step in the dark Night Drive theme: the Every & prompt, thumb and finger notes on the open E minor shape, and a one-bar rhythm grid."></td>
+    <td width="50%"><img src="assets/screens/session-light.png" alt="A Minor Pentatonic focus step in the light theme: the Groups of 3 up prompt, the box 1 fretboard showing play order, and a scrolling tab with metronome clicks."></td>
+    <td width="50%"><img src="assets/screens/session-dark.png" alt="A fingerstyle focus step in the dark theme: the Every & prompt, thumb and finger notes on the open E minor shape, and a one-bar rhythm grid."></td>
   </tr>
   <tr>
-    <td align="center"><b>Ocean Drive</b> · light</td>
-    <td align="center"><b>Night Drive</b> · dark</td>
+    <td align="center">Light</td>
+    <td align="center">Dark</td>
   </tr>
 </table>
 
@@ -68,7 +68,7 @@ Useful URLs while developing:
 
 ## How it is built
 
-React 19 with Vite, and Tailwind v4 for styling. It is plain JavaScript with no TypeScript and no router library: hash routes in `src/routes.js`. It has two themes, Ocean Drive (light) and Night Drive (dark). Both share the `--wd-*` tokens in `src/styles/theme.css`.
+React 19 with Vite, and Tailwind v4 for styling. It is plain JavaScript with no TypeScript and no router library: hash routes in `src/routes.js`. The look is minimal: off-white, black and greys only, set in Zen Kaku Gothic New, with a bold fretboard. Light and dark themes share the `--wd-*` tokens in `src/styles/theme.css`, and black is the only emphasis colour.
 
 ```
 src/

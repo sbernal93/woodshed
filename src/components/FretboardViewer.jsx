@@ -26,7 +26,7 @@ export default function FretboardViewer({ spec, title }) {
 
   return (
     <figure className="flex flex-col gap-4">
-      <figcaption className="font-display text-xl font-extrabold uppercase italic">{title}</figcaption>
+      <figcaption className="font-display text-xl font-medium">{title}</figcaption>
       <div className="grid grid-cols-3 gap-2 px-2" role="group" aria-label="Label notes by">
         {LABELS.map((l) => (
           <Chip key={l.value} selected={mode === l.value} disabled={l.value === 'finger' && !hasFingers}

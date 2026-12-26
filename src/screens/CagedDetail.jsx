@@ -28,7 +28,7 @@ export default function CagedDetail({ root }) {
       <Header right={<ThemeToggle />} />
       <div className="mt-8 flex items-center gap-3">
         <ArrowButton direction="prev" href="#library" label="Back to scale library" />
-        <h2 className="flex items-center gap-3 font-display text-3xl font-extrabold uppercase italic leading-none">
+        <h2 className="flex items-center gap-3 font-display text-3xl font-light leading-none">
           CAGED in <KeyPicker value={root} onChange={(k) => location.replace(cagedHref(k))} />
         </h2>
       </div>
@@ -52,7 +52,7 @@ export default function CagedDetail({ root }) {
               ? 'Pink is the root, solid dots are the rest of the chord, outlined dots are the notes in between. Tap a shape’s tag to see one position and build it up below.'
               : 'Tap a shape’s tag to light it up and build it up below. Tap it again to see them all.'}
           </p>
-          <a href={triadsHref(root)} className="mt-2 inline-block min-h-11 py-2 font-display text-lg font-extrabold uppercase italic underline decoration-2 underline-offset-4 hover:text-brand">
+          <a href={triadsHref(root)} className="mt-2 inline-block min-h-11 py-2 font-display text-lg font-medium underline decoration-1 underline-offset-4 hover:text-brand">
             The triads inside these shapes
           </a>
         </div>

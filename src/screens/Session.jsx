@@ -155,10 +155,10 @@ export default function Session({ trackId, minutes, sessionId }) {
       <main className="mx-auto w-full max-w-[1400px] px-5 pb-48 pt-2 lg:px-12 lg:pb-32">
         <div key={state.index} className="wd-step-in lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
           <section aria-labelledby="step-h">
-            <p className="font-display text-base font-semibold uppercase italic text-ink-soft">
+            <p className="font-display text-base font-medium text-ink-soft">
               {KIND_LABEL[step.kind]} · step {state.index + 1} of {steps.length} · {track.title}
             </p>
-            <h1 id="step-h" className="font-display text-4xl font-extrabold uppercase italic leading-none lg:text-5xl">{step.title}</h1>
+            <h1 id="step-h" className="font-display text-4xl font-light leading-none lg:text-5xl">{step.title}</h1>
 
             {state.preparing && previous && (
               <div className="mt-4">
@@ -174,8 +174,8 @@ export default function Session({ trackId, minutes, sessionId }) {
               <div className="wd-fade-up">
                 {step.prompt && <StepPrompt prompt={step.prompt} state={prompt} />}
                 {challenge && (
-                  <p aria-live="polite" className="mt-3 border-l-4 border-brand pl-3 font-display text-2xl font-extrabold italic leading-tight">
-                    <span className="block text-base font-semibold uppercase text-ink-soft">Rule for now</span>
+                  <p aria-live="polite" className="mt-3 border-l-2 border-brand pl-3 font-display text-2xl font-normal leading-tight">
+                    <span className="block text-base font-medium text-ink-soft">Rule for now</span>
                     {challenge.item}
                   </p>
                 )}
@@ -183,11 +183,11 @@ export default function Session({ trackId, minutes, sessionId }) {
                   {howOpen ? (
                     <>
                       <p>{step.instruction}</p>
-                      <p className="mt-2"><span className="font-display font-semibold uppercase italic text-ink-soft">What good looks like · </span>{step.success}</p>
+                      <p className="mt-2"><span className="font-display font-medium text-ink-soft">What good looks like · </span>{step.success}</p>
                     </>
                   ) : <p className="text-ink-soft">{firstSentence}</p>}
                   <button type="button" onClick={() => setHowOpen((o) => !o)} aria-expanded={howOpen}
-                    className="mt-1 min-h-10 font-display text-base font-extrabold uppercase italic underline decoration-2 underline-offset-4 hover:text-brand">
+                    className="mt-1 min-h-10 font-display text-base font-medium underline decoration-1 underline-offset-4 hover:text-brand">
                     {howOpen ? 'Less' : 'How to play'}
                   </button>
                 </div>
@@ -196,19 +196,17 @@ export default function Session({ trackId, minutes, sessionId }) {
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {step.bpm && (
-                <p className="inline-block -skew-x-12 bg-chip px-3 py-1 font-display text-base font-extrabold italic text-chip-ink">
-                  <span className="inline-block skew-x-12">Target {step.bpm.min}–{step.bpm.max} BPM</span>
-                </p>
+                <p className="mr-2 text-base text-ink-soft">Target <span className="font-medium text-ink">{step.bpm.min}–{step.bpm.max}</span> BPM</p>
               )}
               {step.drone && (
                 <button type="button" aria-pressed={droneOn} onClick={() => setDroneOn((on) => !on)}
-                  className={`min-h-10 rounded-full px-4 font-display text-base font-extrabold uppercase italic ${droneOn ? 'bg-ink text-bg' : 'bg-fill hover:bg-fill-hover'}`}>
+                  className={`min-h-10 rounded-full px-4 font-display text-base font-medium ${droneOn ? 'bg-ink text-bg' : 'bg-fill hover:bg-fill-hover'}`}>
                   {step.drone.root} drone
                 </button>
               )}
               {step.ladder && !state.preparing && (
                 <button type="button" onClick={() => metronome.setBpm(metronome.bpm + step.ladder.by)}
-                  className="min-h-10 rounded-full bg-brand px-4 font-display text-base font-extrabold uppercase italic text-on-brand shadow-flat active:translate-x-px active:translate-y-px active:shadow-none">
+                  className="min-h-10 rounded-full bg-brand px-4 font-display text-base font-medium text-on-brand">
                   Clean pass · +{step.ladder.by} BPM
                 </button>
               )}

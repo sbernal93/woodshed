@@ -1,40 +1,37 @@
 @import "tailwindcss";
 
+/* Hairline: off-white and greyscale. Black is the only emphasis; greys carry everything else. */
 :root {
-  --wd-bg: #14B8B0;
-  --wd-ink: #0E1440;
-  --wd-ink-soft: #0E1440;
-  --wd-kicker: #0E1440;
-  --wd-brand: #FF2E93;
-  --wd-on-brand: #0E1440;
-  --wd-line: #0E1440;
-  --wd-shadow: #0E1440;
-  --wd-stripe-1: #FF2E93;
-  --wd-stripe-2: #FFD23F;
-  --wd-stripe-3: #0E1440;
-  --wd-chip: #0E1440;
-  --wd-chip-ink: #FFD23F;
-  --wd-fill: rgb(14 20 64 / 0.16);
-  --wd-fill-hover: rgb(14 20 64 / 0.26);
+  --wd-bg: #F4F4F2;
+  --wd-ink: #111111;
+  --wd-ink-soft: #62625E;
+  --wd-kicker: #62625E;
+  --wd-brand: #111111;
+  --wd-on-brand: #F4F4F2;
+  --wd-mid: #B4B4AF;
+  --wd-line: #111111;
+  --wd-rule: #DADAD5;
+  --wd-chip: #111111;
+  --wd-chip-ink: #F4F4F2;
+  --wd-fill: rgb(17 17 17 / 0.06);
+  --wd-fill-hover: rgb(17 17 17 / 0.11);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --wd-bg: #160B2E;
-  --wd-ink: #F4EEFF;
-  --wd-ink-soft: #CFC6E6;
-  --wd-kicker: #5FE3D6;
-  --wd-brand: #FF4FA8;
-  --wd-on-brand: #160B2E;
-  --wd-line: #8C82AD;
-  --wd-shadow: #05020D;
-  --wd-stripe-1: #FF4FA8;
-  --wd-stripe-2: #FFC94D;
-  --wd-stripe-3: #5FE3D6;
-  --wd-chip: #5FE3D6;
-  --wd-chip-ink: #160B2E;
-  --wd-fill: rgb(244 238 255 / 0.08);
-  --wd-fill-hover: rgb(244 238 255 / 0.15);
+  --wd-bg: #141414;
+  --wd-ink: #EDEDEA;
+  --wd-ink-soft: #9C9C97;
+  --wd-kicker: #9C9C97;
+  --wd-brand: #EDEDEA;
+  --wd-on-brand: #141414;
+  --wd-mid: #5C5C59;
+  --wd-line: #EDEDEA;
+  --wd-rule: #2E2E2C;
+  --wd-chip: #EDEDEA;
+  --wd-chip-ink: #141414;
+  --wd-fill: rgb(237 237 234 / 0.07);
+  --wd-fill-hover: rgb(237 237 234 / 0.13);
   color-scheme: dark;
 }
 
@@ -45,18 +42,15 @@
   --color-kicker: var(--wd-kicker);
   --color-brand: var(--wd-brand);
   --color-on-brand: var(--wd-on-brand);
+  --color-mid: var(--wd-mid);
   --color-line: var(--wd-line);
-  --color-stripe-1: var(--wd-stripe-1);
-  --color-stripe-2: var(--wd-stripe-2);
-  --color-stripe-3: var(--wd-stripe-3);
+  --color-rule: var(--wd-rule);
   --color-chip: var(--wd-chip);
   --color-chip-ink: var(--wd-chip-ink);
   --color-fill: var(--wd-fill);
   --color-fill-hover: var(--wd-fill-hover);
-  --font-script: "Mr Dafoe", cursive;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-sans: "Barlow", system-ui, sans-serif;
-  --shadow-flat: 2px 2px 0 var(--wd-shadow);
+  --font-display: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-sans: "Zen Kaku Gothic New", system-ui, sans-serif;
 }
 
 body {
@@ -68,9 +62,9 @@ body {
   body { transition: none; }
 }
 
-::selection { background: var(--wd-brand); color: var(--wd-on-brand); }
-:focus-visible { outline: 3px solid var(--wd-brand); outline-offset: 3px; }
-html { caret-color: var(--wd-brand); scrollbar-color: var(--wd-line) var(--wd-bg); -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--wd-ink); color: var(--wd-bg); }
+:focus-visible { outline: 2px solid var(--wd-ink); outline-offset: 3px; }
+html { caret-color: var(--wd-ink); scrollbar-color: var(--wd-mid) var(--wd-bg); -webkit-tap-highlight-color: transparent; }
 
 /* Pattern guide: the highlight switches instantly, the ring marks the note, the trail draws from the last note, the tab glides. */
 @keyframes wd-pulse {
@@ -88,11 +82,11 @@ html { caret-color: var(--wd-brand); scrollbar-color: var(--wd-line) var(--wd-bg
 }
 
 /* Session: a new step slides in, the playing view rises in when get-ready ends, the clock pops when a step starts. */
-@keyframes wd-step-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes wd-step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .wd-step-in { animation: wd-step-in 320ms cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes wd-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .wd-fade-up { animation: wd-fade-up 360ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
-@keyframes wd-clock-pop { from { transform: scale(1.3); color: var(--wd-brand); } to { transform: none; } }
+@keyframes wd-clock-pop { from { transform: scale(1.15); opacity: 0.5; } to { transform: none; } }
 .wd-clock { animation: wd-clock-pop 500ms cubic-bezier(0.16, 1, 0.3, 1); transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) {
   .wd-step-in, .wd-fade-up, .wd-clock { animation: none; }

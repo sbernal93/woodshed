@@ -46,7 +46,7 @@ export default function TriadsDetail({ root }) {
       <Header right={<ThemeToggle />} />
       <div className="mt-8 flex items-center gap-3">
         <ArrowButton direction="prev" href="#library" label="Back to scale library" />
-        <h2 className="flex items-center gap-3 font-display text-3xl font-extrabold uppercase italic leading-none">
+        <h2 className="flex items-center gap-3 font-display text-3xl font-light leading-none">
           <KeyPicker value={root} onChange={(k) => location.replace(triadsHref(k))} /> Triads
         </h2>
       </div>
@@ -72,9 +72,9 @@ export default function TriadsDetail({ root }) {
       <div className="mt-3 max-w-2xl text-[16px] leading-relaxed">
         {chosen ? (
           <p>
-            <span className="font-display text-xl font-extrabold uppercase italic">{INVERSION[chosen.inversion].long}</span>
+            <span className="font-display text-xl font-medium">{INVERSION[chosen.inversion].long}</span>
             {' · '}the {INVERSION[chosen.inversion].bass} ({chosen.marks[0].note}) in the bass, frets {chosen.from}–{chosen.to}
-            {cagedShapeOf(chosen, root, quality) && <>, inside the <a href={cagedHref(root)} className="underline decoration-2 underline-offset-4 hover:text-brand">{cagedShapeOf(chosen, root, quality)} shape</a></>}.
+            {cagedShapeOf(chosen, root, quality) && <>, inside the <a href={cagedHref(root)} className="underline decoration-1 underline-offset-4 hover:text-brand">{cagedShapeOf(chosen, root, quality)} shape</a></>}.
           </p>
         ) : (
           <p className="text-ink-soft">

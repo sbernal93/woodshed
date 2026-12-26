@@ -1,10 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/mr-dafoe/400.css';
-import '@fontsource/barlow-condensed/600-italic.css';
-import '@fontsource/barlow-condensed/800-italic.css';
-import '@fontsource/barlow/500.css';
-import '@fontsource/barlow/600.css';
+import '@fontsource/zen-kaku-gothic-new/latin-300.css';
+import '@fontsource/zen-kaku-gothic-new/latin-400.css';
+import '@fontsource/zen-kaku-gothic-new/latin-500.css';
+import '@fontsource/zen-kaku-gothic-new/latin-700.css';
 import './styles/theme.css';
 import App from './App.jsx';
 

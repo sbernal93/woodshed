@@ -28,7 +28,7 @@ export default function Fretboard({ marks, fromFret, toFret, labelMode = 'note',
 
   return (
     <svg viewBox={`0 0 ${L.width} ${L.height}`} width={L.width} height={L.height} role="img" aria-label={title} aria-describedby={descId}
-      className={`mx-auto block h-auto font-display italic ${L.vertical ? 'max-w-full' : 'max-w-none'}`}>
+      className={`mx-auto block h-auto font-display ${L.vertical ? 'max-w-full' : 'max-w-none'}`}>
       <desc id={descId}>
         {marks.filter((m) => !m.muted).map((m) => `${SPOKEN_STRINGS[m.string]} string, fret ${m.fret}: ${m.note}${m.root ? ', root' : ''}`).join('; ')}
       </desc>
@@ -44,20 +44,20 @@ export default function Fretboard({ marks, fromFret, toFret, labelMode = 'note',
 
       {wires.map((w) => (
         <line key={`w${w}`} {...line(L.wirePos(w), acrossA, L.wirePos(w), acrossB)}
-          className="stroke-line" strokeWidth={w === 0 ? 6 : 1.5} strokeLinecap="round" />
+          className={`stroke-line ${w === 0 ? '' : 'opacity-30'}`} strokeWidth={w === 0 ? 6 : 2} strokeLinecap="round" />
       ))}
       {[6, 5, 4, 3, 2, 1].map((s) => (
         <line key={`s${s}`} {...line(L.boardStart, L.stringPos(s), L.boardEnd, L.stringPos(s))}
-          className="stroke-line" strokeWidth={1 + (s - 1) * 0.3} />
+          className="stroke-line" strokeWidth={1.6 + (s - 1) * 0.4} strokeLinecap="round" />
       ))}
 
       {cellFrets.filter((f) => showAllNumbers || SINGLE_INLAYS.includes(f) || DOUBLE_INLAYS.includes(f)).map((f) => {
         const p = point(L.fretAlong(f), 14);
-        return <text key={`n${f}`} x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-semibold">{f}</text>;
+        return <text key={`n${f}`} x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-medium">{f}</text>;
       })}
       {[6, 5, 4, 3, 2, 1].map((s) => {
         const p = point(14, L.stringPos(s));
-        return <text key={`l${s}`} x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-semibold">{STRING_NAMES[s]}</text>;
+        return <text key={`l${s}`} x={p.x} y={p.y} dy="0.35em" textAnchor="middle" className="fill-ink-soft text-sm font-medium">{STRING_NAMES[s]}</text>;
       })}
 
       {marks.map((m) => {
@@ -69,7 +69,7 @@ export default function Fretboard({ marks, fromFret, toFret, labelMode = 'note',
         const playing = active !== undefined;
         // Inside a scale, the other chord tones (3 and 5) are solid so the chord shape reads at a glance.
         const solid = m.chordTone && !m.root && !playing && !isActive;
-        const fill = isActive || (m.root && !playing) ? 'fill-brand' : solid ? 'fill-ink' : 'fill-bg';
+        const fill = isActive || (m.root && !playing) ? 'fill-brand' : solid ? 'fill-mid' : 'fill-bg';
         // `added`: notes a build-up step just brought in, ringed in brand so the change is easy to see.
         const stroke = isNext || m.added ? 'stroke-brand' : 'stroke-ink';
         const dim = m.muted || (playing && !isActive && !isNext);
@@ -79,7 +79,7 @@ export default function Fretboard({ marks, fromFret, toFret, labelMode = 'note',
             <circle cx={x} cy={y} r="14" strokeWidth={isNext || m.added ? 3.5 : 2} className={`${fill} ${stroke}`} />
             {label !== '' && (
               <text x={x} y={y} dy="0.35em" textAnchor="middle"
-                className={`text-[14px] font-extrabold ${isActive || (m.root && !playing) ? 'fill-on-brand' : solid ? 'fill-bg' : 'fill-ink'}`}>
+                className={`text-[14px] font-medium ${isActive || (m.root && !playing) ? 'fill-on-brand' : 'fill-ink'}`}>
                 {label}
               </text>
             )}

@@ -17,10 +17,10 @@ export default function StepPrompt({ prompt, state }) {
   const next = (index + 1) % n;
   return (
     <section aria-live="polite" className="mt-4 bg-fill px-4 py-3">
-      <p className="font-display text-lg font-semibold uppercase italic text-ink-soft">{prompt.label}</p>
+      <p className="font-display text-lg font-medium text-ink-soft">{prompt.label}</p>
       <p className="mt-1 flex items-baseline gap-4">
-        <span className="font-display text-4xl font-extrabold italic leading-none text-brand lg:text-6xl [text-shadow:2px_2px_0_var(--wd-shadow)]">{item}</span>
-        {note && <span className="font-display text-3xl font-extrabold italic">{note}</span>}
+        <span className="font-display text-4xl font-light leading-none text-brand lg:text-6xl">{item}</span>
+        {note && <span className="font-display text-3xl font-light">{note}</span>}
       </p>
       {barsPerWindow > 1 && (
         <ol aria-label={`Bar ${barInWindow + 1} of ${barsPerWindow}`} className="mt-3 flex gap-2">
@@ -35,9 +35,9 @@ export default function StepPrompt({ prompt, state }) {
             const [main, sub] = split(it);
             const look = i === index ? 'bg-brand text-on-brand' : i === next ? 'bg-bg ring-2 ring-inset ring-ink' : 'bg-bg text-ink-soft';
             return (
-              <li key={i} aria-current={i === index ? 'step' : undefined} className={`px-2 py-1.5 font-display italic leading-tight ${look}`}>
-                <span className="block text-base font-extrabold">{main}</span>
-                {sub && <span className="block text-xs font-semibold">{sub}</span>}
+              <li key={i} aria-current={i === index ? 'step' : undefined} className={`px-2 py-1.5 font-display leading-tight ${look}`}>
+                <span className="block text-base font-medium">{main}</span>
+                {sub && <span className="block text-xs font-medium">{sub}</span>}
               </li>
             );
           })}
